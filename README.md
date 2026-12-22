@@ -46,10 +46,10 @@ A production-readiness scorecard for catalog components. All packages live in `p
 | `permission-backend-module-acme` | backend module | Our permission policy: only `group:default/platform` may evaluate. |
 | `readiness` | frontend plugin | API client, `/readiness` page, entity card and tab. |
 
-Try it: `yarn tsc`, `yarn test --watchAll=false`, then `curl -H "Authorization: Bearer $PORTAL_API_TOKEN" localhost:7007/api/readiness/checks`.
+Try it: `yarn tsc`, `yarn test --watchAll=false`, then `yarn api localhost:7007/api/readiness/checks`.
 
 ## What is simplified
 
 - One GitHub account stands in for the company organisation; teams are Groups in a YAML file.
-- Secrets live in a local `.env` file. Production reads them from a secret store.
+- Secrets live in a local `.env` file, which Yarn gives to every command (`injectEnvironmentFiles` in `portal/.yarnrc.yml`). Production reads them from a secret store.
 - The portal runs as one container with Postgres on your laptop, not on a cluster.
